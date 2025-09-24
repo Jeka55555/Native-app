@@ -12,13 +12,13 @@ export default function RootLayout() {
         <Tabs.Screen
           name="index"
           options={{
-            title: "Главная",
+            title: "Home",
           }}
         />
         <Tabs.Screen
           name="CreateAccount"
           options={{
-            title: "Аккаунт",
+            title: "Create",
           }}
         />
       </Tabs>

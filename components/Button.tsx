@@ -1,13 +1,16 @@
+import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-interface IButtomProps {
+export interface IButtonProps {
   title: string;
+  icon?: ReactNode;
 }
 
-export default function Button({ title }: IButtomProps) {
+export default function Button({ title, icon }: IButtonProps) {
   return (
-    <View style={styles.conteiner}>
-      <Text style={styles.text}>{title}</Text>
+    <View style={[styles.conteiner, { backgroundColor: icon ? "#F8F8F8" : "#4AABF8" }]}>
+      {icon && icon}
+      <Text style={[styles.text , {color: icon ? "#000" : "#fff"}]}>{title}</Text>
     </View>
   );
 }
@@ -20,6 +23,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#4AABF8",
     justifyContent: "center",
     alignItems: "center",
+    flexDirection: "row",
+    gap: 10,
   },
   text: {
     fontSize: 16,

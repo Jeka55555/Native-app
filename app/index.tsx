@@ -4,19 +4,17 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={styles.conteiner}>
-        <View style={styles.content}>
-          <Image
-            source={require("../assets/images/Gallery.png")}
-            style={styles.image}
-            resizeMode="contain"
-          />
-          <Text style={styles.title}>Lorem ipsum is a placeholder</Text>
-          <Text>LoremIpsum</Text>
-        </View>
-        <Button title={"Get started"} />
+    <SafeAreaView style={styles.conteiner}>
+      <View style={styles.content}>
+        <Image
+          source={require("../assets/images/Gallery.png")}
+          style={styles.image}
+          resizeMode="contain"
+        />
+        <Text style={styles.title}>Lorem ipsum is a placeholder</Text>
+        <Text>LoremIpsum</Text>
       </View>
+      <Button title={"Get started"} />
     </SafeAreaView>
   );
 }
