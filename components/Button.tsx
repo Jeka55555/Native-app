@@ -1,17 +1,28 @@
 import { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export interface IButtonProps {
   title: string;
   icon?: ReactNode;
+  onPress?: () => void;
 }
 
-export default function Button({ title, icon }: IButtonProps) {
+export default function Button({ title, icon, onPress }: IButtonProps) {
   return (
-    <View style={[styles.conteiner, { backgroundColor: icon ? "#F8F8F8" : "#4AABF8" }]}>
+    <Pressable
+      style={[
+        styles.conteiner,
+        {
+          backgroundColor: icon ? "#F8F8F8" : "#4AABF8",
+        },
+      ]}
+      onPress={onPress}
+    >
       {icon && icon}
-      <Text style={[styles.text , {color: icon ? "#000" : "#fff"}]}>{title}</Text>
-    </View>
+      <Text style={[styles.text, { color: icon ? "#000" : "#fff" }]}>
+        {title}
+      </Text>
+    </Pressable>
   );
 }
 

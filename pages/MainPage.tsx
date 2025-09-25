@@ -1,10 +1,17 @@
 import Button from "@/components/Button";
+import { useNavigation } from "@react-navigation/native";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function Index() {
+export function MainPage() {
+  const navigation = useNavigation();
+
+  const handlePress = () => {
+    navigation.navigate("Create" as never);
+  };
+
   return (
-    <SafeAreaView style={styles.conteiner}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Image
           source={require("../assets/images/Gallery.png")}
@@ -13,32 +20,34 @@ export default function Index() {
         />
         <Text style={styles.title}>Lorem ipsum is a placeholder</Text>
         <Text>LoremIpsum</Text>
+        <Button title={"Get started"} onPress={handlePress} />
       </View>
-      <Button title={"Get started"} />
     </SafeAreaView>
   );
 }
 
-export const styles = StyleSheet.create({
-  conteiner: {
+const styles = StyleSheet.create({
+  container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    gap: 70,
     backgroundColor: "#fff",
+    paddingHorizontal: 20,
   },
   content: {
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
-    gap: 10,
+    gap: 20,
+    flex: 1,
   },
+
   image: {
     width: "100%",
     height: 300,
   },
   title: {
     fontSize: 24,
-    fontWeight: 500,
+    fontWeight: "500",
   },
 });
